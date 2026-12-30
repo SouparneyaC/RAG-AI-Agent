@@ -1,5 +1,11 @@
 import pydantic
 
+APP_ID = "RAG_app"
+INGEST_EVENT = "rag/ingest_pdf"
+QUERY_EVENT = "rag/query_pdf_ai"
+DEFAULT_TOP_K = 5
+EMBED_DIM = 3072
+
 
 class RAGChunkANDSrc(pydantic.BaseModel):
     chunks: list[str]
