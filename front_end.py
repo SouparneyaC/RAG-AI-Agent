@@ -12,12 +12,13 @@ from custom_type import (
     DEFAULT_TOP_K,
     INGEST_EVENT,
     QUERY_EVENT,
+    UPLOAD_TYPES,
     RAGQueryResult,
     RAGUpsertResult,
 )
 
 load_dotenv()
-st.set_page_config(page_title="RAG Ingest PDF", page_icon="📄", layout="centered")
+st.set_page_config(page_title="Document search", page_icon="📄", layout="centered")
 
 
 @st.cache_resource
@@ -25,7 +26,7 @@ def get_inngest_client() -> inngest.Inngest:
     return inngest.Inngest(app_id=APP_ID, is_production=False)
 
 
-def save_uploaded_pdf(file) -> Path:
+def save_uploaded_document(file) -> Path:
     uploads_dir = Path("uploads")
     uploads_dir.mkdir(parents=True, exist_ok=True)
     file_path = uploads_dir / Path(file.name).name
@@ -78,24 +79,26 @@ def wait_for_run_output(
         time.sleep(poll_interval_s)
 
 
-st.title("Upload a PDF to Ingest")
-uploaded = st.file_uploader("Choose a PDF", type=["pdf"])
+st.title("Upload a document")
+uploaded = st.file_uploader("Choose a PDF or Markdown file", type=UPLOAD_TYPES)
 
-if st.button("Ingest PDF", disabled=uploaded is None) and uploaded is not None:
+if st.button("Index document", disabled=uploaded is None) and uploaded is not None:
     try:
-        with st.spinner("Saving PDF and indexing passages..."):
-            path = save_uploaded_pdf(uploaded)
+        with st.spinner("Saving document and indexing passages..."):
+            path = save_uploaded_document(uploaded)
+            # Keep the existing event contract for PDF callers.
+            path_key = "pdf_path" if path.suffix.lower() == ".pdf" else "document_path"
             event_id = send_event(
                 inngest.Event(
                     name=INGEST_EVENT,
-                    data={"pdf_path": str(path), "source_id": path.name},
+                    data={path_key: str(path), "source_id": path.name},
                 )
             )
             ingestion = RAGUpsertResult.model_validate(wait_for_run_output(event_id))
         if ingestion.ingested:
             st.success(f"Indexed {ingestion.ingested} passages from {path.name}.")
         else:
-            st.warning("No readable text was found in this PDF.")
+            st.warning("No readable text was found in this document.")
     except (OSError, RuntimeError, ValueError) as exc:
         st.error(
             f"Could not confirm ingestion. Check Inngest Runs before retrying. {exc}"
@@ -103,8 +106,8 @@ if st.button("Ingest PDF", disabled=uploaded is None) and uploaded is not None:
 
 
 st.divider()
-st.title("Ask a question about your PDFs")
-st.caption("Searches all indexed PDFs, including previously uploaded documents.")
+st.title("Ask a question about your documents")
+st.caption("Searches all indexed documents, including previously uploaded documents.")
 with st.form("rag_query_form"):
     question = st.text_input("Your question")
     top_k = st.number_input(
@@ -130,7 +133,11 @@ elif submitted:
             result = RAGQueryResult.model_validate(wait_for_run_output(event_id))
         st.subheader("Answer")
         st.write(result.answers)
-        if result.sources:
+        if result.locations:
+            st.caption("Retrieved passages, in the order sent to the model")
+            for i, location in enumerate(result.locations, 1):
+                st.text(f"[{i}] {location}")
+        elif result.sources:
             st.caption(f"Sources for {result.num_contexts} retrieved passages")
             for source in result.sources:
                 st.write(f"- {source}")

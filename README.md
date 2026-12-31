@@ -1,6 +1,6 @@
 # RAG AI Agent
 
-Upload a PDF, ask a question in plain English, and see an answer alongside the filenames of the passages retrieved. The app runs on your computer and uses the OpenAI API for embeddings and answers.
+Upload a text PDF or Markdown file and ask a question. Each retrieved passage has a number and a source location. The app runs on your computer and uses the OpenAI API for embeddings and answers.
 
 **Try it with lecture notes.** Upload a PDF about Python and ask “What does `int(-2.8)` return, and why?” The app searches the indexed passages for related explanations, then sends the closest matches to the language model. This is **retrieval-augmented generation (RAG)**.
 
@@ -14,7 +14,7 @@ Upload a PDF, ask a question in plain English, and see an answer alongside the f
 flowchart LR
     UI[Streamlit] -->|Upload or ask| IN[Inngest]
     IN -->|Run workflow| API[FastAPI]
-    API -->|PDF| L[LlamaIndex]
+    API -->|PDF or Markdown| L[Document readers and splitter]
     L -->|Passages| E[OpenAI embeddings]
     API -->|Question| E
     E -->|Store or search vectors| Q[(Qdrant)]
@@ -24,9 +24,9 @@ flowchart LR
     IN -->|Run result| UI
 ```
 
-**Indexing** happens when you click **Ingest PDF**. LlamaIndex extracts text page by page and splits longer pages into chunks of up to 1,000 tokens with a target overlap of 200 tokens. OpenAI's `text-embedding-3-large` represents each passage as 3,072 numbers. Qdrant stores those vectors with the passage text and source identifier in the `docs` collection.
+**Indexing** starts when you click **Index document**. The [readers](document_readers.py) extract PDF pages or UTF-8 Markdown sections. LlamaIndex splits long blocks into passages of up to 1,000 tokens with a target overlap of 200 tokens. Each passage inherits its block’s [typed location](custom_type.py). OpenAI's `text-embedding-3-large` represents each passage as 3,072 numbers. Qdrant stores those vectors with the passage text, source identifier and location in the `docs` collection.
 
-**Answering** happens when you click **Ask**. The app embeds the question, searches by cosine similarity and sends the best matching passages to `gpt-4o-mini`. The model is instructed to say when the passages lack an answer. Check important claims against the original PDF.
+**Answering** happens when you click **Ask**. The app embeds the question, searches by cosine similarity and sends the best matching passages to `gpt-4o-mini`. The model is instructed to say when the passages lack an answer. Check important claims against the original document. The model is asked to cite passages by number. These references are not automatically verified.
 
 | Tool | Role in this project | Where to look |
 | --- | --- | --- |
@@ -56,6 +56,16 @@ Create a file named `.env` beside `main.py`. Replace the placeholder with your o
 ```dotenv
 OPENAI_API_KEY=replace_with_your_key
 ```
+
+### Preview locations offline
+
+After installing dependencies, run this from the repository root. It needs no API key, database or Inngest server and never uploads your file.
+
+```bash
+uv run --locked python document_readers.py README.md
+```
+
+You should see a line containing `RAG AI Agent > Quick start > Preview locations offline`. Try your own PDF or Markdown file in place of `README.md`. Blank PDF pages count toward page numbering but produce no searchable text. Scans still need OCR.
 
 ### 2. Start Qdrant
 
@@ -98,7 +108,7 @@ uv run --locked streamlit run front_end.py --server.address=127.0.0.1
 ### 4. Ask your first question
 
 1. Open [Streamlit](http://127.0.0.1:8501) and choose a short PDF with selectable text.
-2. Click **Ingest PDF** and wait for the indexed passage count.
+2. Click **Index document** and wait for the indexed passage count.
 3. Ask a specific question about the text. Start with 3 chunks and click **Ask**.
 4. Check the sources below the answer. You can ask another question without uploading the file again.
 
@@ -107,9 +117,9 @@ To stop the app, press Ctrl+C in each terminal and run `docker stop rag-qdrant`.
 ## Understanding the results
 
 - **How many chunks to retrieve** sets `top_k`, the maximum number of matching passages sent to the model. The default is 5. More passages can add context and cost. Even 20 passages may miss parts of a long paper.
-- **Search covers all indexed PDFs.** Selecting a file does not narrow a query to that file. A general question like “What is this paper about?” can retrieve passages from another document. Include the title and a specific concept to improve relevance.
-- **Sources** lists the distinct documents retrieved. Three passages from one PDF produce one source. The app does not provide page-level citations.
-- **Storage** is separate from the browser session. The UI saves PDFs in `uploads/` and uses the filename as the source ID. Choose unique filenames to avoid overwriting uploads or mixing versions. Removing an uploaded file does not remove its indexed passages.
+- **Search covers all indexed documents.** Selecting a file does not narrow a query to that file. A general question like “What is this paper about?” can retrieve passages from another document. Include the title and a specific concept to improve relevance.
+- **Retrieved passages** lists each passage sent to the model, in order. PDF pages are one-based physical pages, with printed labels when available. Markdown locations show the heading path and the start line of the section, which can contain multiple passages. Older records show only a filename until you re-index the original unchanged file.
+- **Storage** is separate from the browser session. The UI saves files in `uploads/` and uses the filename as the source ID. Choose unique filenames to avoid overwriting uploads or mixing versions. Removing an uploaded file does not remove its indexed passages.
 
 ## Inspect a workflow
 
@@ -124,7 +134,7 @@ To test retrieval without Streamlit, select **RAG: Query PDF** in Inngest, click
 }
 ```
 
-The `rag/query_pdf_ai` event returns `answers` (one string), `sources` (a list) and `num_contexts` (a count). The `rag/ingest_pdf` event accepts an absolute `pdf_path` accessible to the backend and an optional `source_id`. It returns `ingested`, the number of indexed chunks.
+The existing event names support both formats. `rag/query_pdf_ai` returns `answers`, `sources` (distinct documents), `num_contexts` and `locations` (in passage order). `rag/ingest_pdf` accepts a `document_path` accessible to the backend or the original `pdf_path` and an optional `source_id`. It returns `ingested`, the number of indexed chunks.
 
 ## Troubleshooting
 
@@ -138,13 +148,13 @@ The `rag/query_pdf_ai` event returns `answers` (one string), `sources` (a list) 
 
 ## Tests
 
-Run the [test suite](test_rag.py) from the project directory. It uses temporary PDFs, in-memory Qdrant and simulated external calls. No API key or running server is required.
+Run the [workflow tests](test_rag.py) and [location tests](test_locations.py) from the project directory. It uses temporary PDFs, in-memory Qdrant and simulated external calls. No API key or running server is required.
 
 ```bash
 uv run --locked python -m unittest -v
 ```
 
-Contributions are welcome. Open a pull request describing the change and how you tested it. Keep API keys, uploaded PDFs and local database files out of commits.
+Contributions are welcome. Open a pull request describing the change and how you tested it. Keep API keys, uploaded files and local database files out of commits.
 
 ## Credits and license
 

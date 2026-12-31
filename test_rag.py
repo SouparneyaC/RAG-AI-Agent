@@ -11,6 +11,7 @@ from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 from qdrant_client import QdrantClient
 from streamlit.testing.v1 import AppTest
 
+from custom_type import RAGSearchResult
 from main import rag_ingest_pdf, rag_query_pdf_ai
 from vector_db import QdrantStorage
 
@@ -25,10 +26,22 @@ class QueryTests(unittest.IsolatedAsyncioTestCase):
     @patch("main.embed_texts", return_value=[[1.0, 0.0]])
     @patch("main.QdrantStorage")
     async def test_context_block(self, storage, embed):
-        storage.return_value.search.return_value = {
-            "contexts": ["first", "second"],
-            "sources": ["sample"],
-        }
+        storage.return_value.search.return_value = RAGSearchResult.model_validate(
+            {
+                "hits": [
+                    {
+                        "text": "first",
+                        "source": "sample",
+                        "metadata": {"kind": "pdf", "page_number": 7},
+                    },
+                    {
+                        "text": "second",
+                        "source": "sample",
+                        "metadata": {"kind": "pdf", "page_number": 9},
+                    },
+                ]
+            }
+        )
         infer = AsyncMock(return_value={"choices": [{"message": {"content": "reply"}}]})
         ctx = Mock(
             spec=inngest.Context,
@@ -42,9 +55,18 @@ class QueryTests(unittest.IsolatedAsyncioTestCase):
         storage.return_value.search.assert_called_once_with([1.0, 0.0], 2)
         assert infer.await_args is not None
         prompt = infer.await_args.kwargs["body"]["messages"][-1]["content"]
-        self.assertEqual(prompt, "Context:\n- first\n\n- second\n\nQuestion: What?")
         self.assertEqual(
-            result, {"answers": "reply", "sources": ["sample"], "num_contexts": 2}
+            prompt,
+            "Context:\n[1] sample — page 7\nfirst\n\n[2] sample — page 9\nsecond\n\nQuestion: What?",
+        )
+        self.assertEqual(
+            result,
+            {
+                "answers": "reply",
+                "sources": ["sample"],
+                "num_contexts": 2,
+                "locations": ["sample — page 7", "sample — page 9"],
+            },
         )
 
 
@@ -72,6 +94,7 @@ class IngestionTests(unittest.IsolatedAsyncioTestCase):
     @patch("main.embed_texts", return_value=[[1.0, 0.0], [0.0, 1.0]])
     async def test_ingest_and_search(self, embed):
         writer = PdfWriter()
+        writer.add_blank_page(width=200, height=200)
         for word in ("first", "second"):
             page = writer.add_blank_page(width=200, height=200)
             font = DictionaryObject(
@@ -94,11 +117,13 @@ class IngestionTests(unittest.IsolatedAsyncioTestCase):
             storage = QdrantStorage(dim=2)
             self.assertEqual(await self.ingest(writer), {"ingested": 2})
         embed.assert_called_once_with(["first", "second"])
+        hits = storage.search([1.0, 0.0]).hits
+        self.assertEqual([hit.text for hit in hits], ["first", "second"])
         self.assertEqual(
-            storage.search([1.0, 0.0]),
-            {"contexts": ["first", "second"], "sources": ["sample"]},
+            [hit.label() for hit in hits], ["sample — page 2", "sample — page 3"]
         )
-        self.assertEqual(storage.search([0.0, 1.0], top_k=1)["contexts"], ["second"])
+        best = storage.search([0.0, 1.0], top_k=1).hits
+        self.assertEqual([hit.text for hit in best], ["second"])
 
 
 class FrontendTests(unittest.TestCase):
