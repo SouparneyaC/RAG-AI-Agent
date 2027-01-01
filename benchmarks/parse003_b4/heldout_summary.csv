@@ -1,0 +1,11 @@
+engine,configuration,page,kind,total,strict,standard,domain,hierarchy,occurrences,wrong,unresolved,wrong_values,wrong_identity
+tess3,baseline,94,heldout,4,0,0,0,0,4,2,2,0,2
+tess3,baseline,95,heldout,4,0,0,0,0,4,4,0,0,4
+tess3,baseline,108,heldout,32,0,0,0,0,32,0,32,0,0
+tess3,baseline,117,blank,6,6,6,6,6,0,0,0,0,0
+tess3,baseline,117,heldout,15,15,15,15,15,15,0,0,0,0
+tess3,targeted,94,heldout,4,0,0,0,0,4,2,2,0,2
+tess3,targeted,95,heldout,4,0,0,0,0,4,4,0,0,4
+tess3,targeted,108,heldout,32,32,32,32,32,32,0,0,0,0
+tess3,targeted,117,blank,6,6,6,6,6,0,0,0,0,0
+tess3,targeted,117,heldout,15,15,15,15,15,15,0,0,0,0

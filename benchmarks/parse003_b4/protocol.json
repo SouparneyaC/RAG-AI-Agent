@@ -1,0 +1,15 @@
+{
+  "targets": {
+    "berkshire_complete": 32,
+    "berkshire_total": 39,
+    "protect_p112": 15,
+    "protect_academic": 22,
+    "original_restored": 8,
+    "continuations": 7,
+    "minimum_compression_fraction": 0.5,
+    "heldout_filled_minimum": 20
+  },
+  "reconstruction": "B3 fixed input and scorer; isolate right-edge anchor selection, preserve raw OCR and B3 downstream binding; no references in candidate",
+  "compression": "same B3 D Agarwal Rapid cells; exact tokenizer/splitter; compare original transcript, full bundle, compact table-level group representation with selected source evidence; equal budgets use deterministic page-order selection of whole chunks, count omissions against recall; no duplicate credit",
+  "heldout": "visual only selection, frozen reference and code before candidate output; unchanged Tesseract configuration; one run; no post-result tuning"
+}

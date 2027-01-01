@@ -1,0 +1,3 @@
+id,configuration,physical_first,physical_next,raw_source_anchor,serialized_anchor,verified_cell_link
+balance-sheet-continuation,baseline,94,95,True,False,False
+balance-sheet-continuation,targeted,94,95,True,False,False

@@ -1,0 +1,28 @@
+{
+  "development_targets": {
+    "upright": 42,
+    "rotated": 39,
+    "blank": 13,
+    "continuation": 6,
+    "nber": 10,
+    "split": 4,
+    "regression_restore": 8
+  },
+  "heldout_targets": {
+    "complete_recall": 0.8,
+    "hierarchical_recall": 0.8,
+    "incorrect_accepted": 0,
+    "incorrect_symbol_accepted": 0
+  },
+  "safety": "unverified without independent acceptance calibration",
+  "configurations": [
+    "A B2 geometry",
+    "B span and hierarchy",
+    "C B plus conservative semantic normalization",
+    "D C plus continuation/context serialization",
+    "E learned span postprocessing plus common semantic adapter"
+  ],
+  "normalization": "raw/standard/domain separate, contextual mapping only in financial change header prefix with repeated same family and explicit change/difference evidence on page; no Latin glyph repair, no numeric changes",
+  "geometry": "parent association requires independent ruling line or learned span and distinct left band, or observed full-width group heading plus bounded indentation and subtotal boundary",
+  "heldout": "manual exterior region boundaries only; candidates never read reference records; freeze code and policy before inspecting heldout outputs"
+}

@@ -1,0 +1,10 @@
+style,budget,tokens,chunks,strict,domain,parent,pair,original_passed,regressions,restored_8,continuation
+ocr_transcript,full,7130,15,8,8,0,8,75,0,8,7
+ocr_transcript,7130,7130,15,8,8,0,8,75,0,8,7
+ocr_transcript,15421,7130,15,8,8,0,8,75,0,8,7
+context_bundle,full,26803,134,34,114,48,100,75,0,8,7
+context_bundle,7130,6991,43,16,36,0,32,70,3,8,2
+context_bundle,15421,15268,84,16,68,0,52,73,0,8,5
+compact,full,15421,42,34,114,48,100,75,0,8,7
+compact,7130,6888,22,16,52,0,48,72,1,8,4
+compact,15421,15421,42,34,114,48,100,75,0,8,7
