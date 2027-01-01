@@ -1,0 +1,21 @@
+engine,label,exit,reason,process_tree_peak_mib,seconds
+tess3,initial-tess3,0,,,
+tess6,initial-tess6,0,,,
+tess1,initial-tess1,0,,,
+rapid,initial-rapid,0,,,
+rapid_auto,initial-rapid_auto,0,,,
+paddle,initial-paddle,143,runtime reduction after two controls,,
+paddle_auto,initial-paddle_auto,0,,,
+paddle,paddle-reduced,0,,3832.921875,297.09864725000807
+tess3,tess3-cold0,0,,174.375,2.0278679999901215
+tess3,tess3-cold1,0,,172.796875,1.62602437500027
+tess3,tess3-cold2,0,,172.578125,1.6307987909967778
+tess3,tess3-warm,0,,155.734375,4.881992333001108
+rapid,rapid-cold0,0,,584.03125,4.8917875830084085
+rapid,rapid-cold1,0,,623.15625,4.542131458991207
+rapid,rapid-cold2,0,,658.609375,3.6741135000047507
+rapid,rapid-warm,0,,827.84375,11.073403000002145
+paddle,paddle-cold0,0,,2407.421875,32.06675883400021
+paddle,paddle-cold1,0,,2411.203125,26.591685999999754
+paddle,paddle-cold2,0,,2550.421875,23.57824329099094
+paddle,paddle-warm,0,,2673.953125,79.8259193749982

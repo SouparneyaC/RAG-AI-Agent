@@ -1,0 +1,7 @@
+suite,tests,passed,failed
+application,16,16,0
+parse002,9,9,0
+parse003_b1,10,10,0
+parse003_b2,14,14,0
+original_PDF_benchmark,11,11,0
+original_Two_column_benchmark,14,14,0

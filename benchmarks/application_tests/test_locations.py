@@ -9,7 +9,7 @@ from qdrant_client import QdrantClient
 from custom_type import DocumentBlock
 from data_loader import load_and_chunk_document
 from main import rag_ingest_pdf
-from test_rag import run_step
+from benchmarks.application_tests.test_rag import run_step
 from vector_db import QdrantStorage
 
 
@@ -85,7 +85,7 @@ class MarkdownUITests(unittest.TestCase):
 
         from streamlit.testing.v1 import AppTest
 
-        app = AppTest.from_file(str(Path(__file__).with_name("front_end.py").resolve()))
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[2] / "front_end.py"))
         location = "notes.md — Limits (section starts at line 1)"
         get.return_value.json.side_effect = [
             {"data": [{"status": "Completed", "output": {"ingested": 1}}]},

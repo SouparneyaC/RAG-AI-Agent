@@ -1,0 +1,6 @@
+# Local benchmark material transcribed from a licensed paper.
+reference.json
+detail.csv
+*.pdf
+*.png
+__pycache__/

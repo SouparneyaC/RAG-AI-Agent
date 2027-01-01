@@ -148,7 +148,7 @@ The existing event names support both formats. `rag/query_pdf_ai` returns `answe
 
 ## Tests
 
-Run the [workflow tests](test_rag.py) and [location tests](test_locations.py) from the project directory. It uses temporary PDFs, in-memory Qdrant and simulated external calls. No API key or running server is required.
+Run the [workflow tests](benchmarks/application_tests/test_rag.py) and [location tests](benchmarks/application_tests/test_locations.py) from the project directory. It uses temporary PDFs, in-memory Qdrant and simulated external calls. No API key or running server is required.
 
 ```bash
 uv run --locked python -m unittest -v
@@ -161,3 +161,7 @@ Contributions are welcome. Open a pull request describing the change and how you
 Developed by Souparneya Chakrabarti following [Tech With Tim's RAG tutorial](https://www.youtube.com/watch?v=AUQJ9eeP-Ls). Portions are adapted from the [tutorial repository](https://github.com/techwithtim/ProductionGradeRAGPythonApp) and redistributed with permission.
 
 The author's original contributions are available under the [MIT License](LICENSE). This permission does not extend to third-party code, dependencies or uploaded documents. Their respective terms apply.
+
+## Parsing benchmarks
+
+The [benchmarks folder](benchmarks/README.md) contains the application tests, parsing experiments, public-safe aggregate results and reproduction instructions.

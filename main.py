@@ -22,6 +22,7 @@ from custom_type import (
     RAGUpsertResult,
 )
 from data_loader import embed_texts, load_and_chunk_document
+from pdf_extraction import PDFReadError
 from vector_db import QdrantStorage
 
 load_dotenv()
@@ -48,7 +49,10 @@ async def rag_ingest_pdf(ctx: inngest.Context):
         source_id = ctx.event.data.get("source_id") or path
         if not isinstance(source_id, str):
             raise inngest.NonRetriableError("source_id must be a string.")
-        chunks = load_and_chunk_document(path)
+        try:
+            chunks = load_and_chunk_document(path)
+        except PDFReadError as exc:
+            raise inngest.NonRetriableError(str(exc)) from exc
         return RAGChunkANDSrc(chunks=chunks, source_id=source_id)
 
     def _upsert(chunks_and_src: RAGChunkANDSrc) -> RAGUpsertResult:

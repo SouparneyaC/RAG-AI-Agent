@@ -1,0 +1,32 @@
+{
+  "targets": {
+    "upright": 42,
+    "rotated": 39,
+    "blank": 13,
+    "continuation": 6,
+    "safe_wrong": 0,
+    "safe_acceptance": "UNVERIFIED without independent validation"
+  },
+  "original_counts": {
+    "upright": 52,
+    "rotated": 48,
+    "blank": 16,
+    "continuation": 7
+  },
+  "engines": {
+    "primary": "Tesseract 5.5.2 PSM3 300 DPI",
+    "secondary": "RapidOCR 3.10.0 150 DPI PP-OCRv6"
+  },
+  "conditions": {
+    "diagnostic": "manual visual whole table body bounds only; correct orientation; frozen full-page OCR",
+    "automatic": "automatic Tesseract OSD orientation plus Table Transformer table detection or geometry detector; no reference boxes; fixed OCR configuration"
+  },
+  "resource_limits": {
+    "threads": 4,
+    "tree_rss_gib": 5.5,
+    "page_timeout_seconds": 180,
+    "process_timeout_seconds": 1800
+  },
+  "scoring": "one-to-one full row model header table panel group signed value stars statistic and page, exact normalized token strings, blank requires positive geometric evidence and no tokens in cells; no acceptance calibration",
+  "heldout": "visual-only selection independent public paper; annotate before any candidate output; freeze separately"
+}

@@ -1,0 +1,8 @@
+{
+ "reason":"After synthetic model startup and two PaddleOCR control pages, observed inference 24.51 s and 22.41 s; 26 page inputs imply roughly ten minutes serial, excluding repeats and orientation model. On the 8 GiB laptop, reduce the Paddle-specific matrix before reviewing or scoring any Paddle result.",
+ "primary_all_pages":"300 DPI, manually clockwise upright",
+ "page32_only":"original and counterclockwise at 300 DPI; 150,200,400 DPI clockwise and native raster clockwise; automatic orientation at original 300 DPI",
+ "controls":"retain all five control pages at 300 DPI",
+ "omitted":"Paddle pages 33 and 40 original/counterclockwise, 150/200/400 DPI and native-raster comparisons, auto orientation pages 33/40. No full three-page Paddle DPI or auto-orientation recall claim.",
+ "status":"A stopped initial full-matrix worker is recorded, with completed control predictions retained unchanged. The reduced worker resumes those completed files."
+}

@@ -1,0 +1,60 @@
+{
+  "os": "26.5.2",
+  "architecture": "arm64",
+  "python_production": "3.13.5",
+  "logical_cores": 8,
+  "ram_bytes": 8589934592,
+  "cpu": "Apple M3",
+  "cpu_threads": 4,
+  "gpu_used": false,
+  "disk": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   294Gi   136Gi    69%    2.5M  1.4G    0%   /System/Volumes/Data",
+  "tools": {
+    "tesseract": "tesseract 5.5.2"
+  },
+  "docling_model_assets": [
+    {
+      "path": "ds4sd--docling-layout-heron/config.json",
+      "bytes": 3268,
+      "sha256": "fdea30805ce2f5666b147fca941dcdd27ad468e27d6ed21902207d3da056a97d"
+    },
+    {
+      "path": "ds4sd--docling-layout-heron/model.safetensors",
+      "bytes": 171658996,
+      "sha256": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c"
+    },
+    {
+      "path": "ds4sd--docling-layout-heron/preprocessor_config.json",
+      "bytes": 444,
+      "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    },
+    {
+      "path": "ds4sd--docling-models/config.json",
+      "bytes": 41,
+      "sha256": "9c34024dc28ff47b75818f415e769809798c29bf9bde6f2ccc63a4acb62396d9"
+    },
+    {
+      "path": "ds4sd--docling-models/model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+      "bytes": 212758388,
+      "sha256": "2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9"
+    },
+    {
+      "path": "ds4sd--docling-models/model_artifacts/tableformer/accurate/tm_config.json",
+      "bytes": 7060,
+      "sha256": "984e122ceb8ccf84d84c9d2882f6f2302a44b4f1e577babd6289892c36f3cffd"
+    },
+    {
+      "path": "ds4sd--docling-models/model_artifacts/tableformer/fast/tableformer_fast.safetensors",
+      "bytes": 145453276,
+      "sha256": "3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718"
+    },
+    {
+      "path": "ds4sd--docling-models/model_artifacts/tableformer/fast/tm_config.json",
+      "bytes": 7060,
+      "sha256": "dca6762508dddfae6d57d6cb4ef822c6000119dff0f3b6489db7413118c2622a"
+    }
+  ],
+  "python_system": "3.12.1",
+  "python_experiment": "3.11.15",
+  "structure_dependencies": "torch 2.8.0, torchvision 0.23.0, transformers 4.57.3, timm 1.0.22, camelot-py 1.0.9",
+  "docling": "2.58.0"
+}

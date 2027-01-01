@@ -1,0 +1,8 @@
+.venv*/
+local/
+__pycache__/
+*.pdf
+*.png
+*.jpg
+*.onnx
+*.tsv

@@ -4,23 +4,16 @@ from collections.abc import Iterator
 from itertools import pairwise
 from pathlib import Path
 
-from llama_index.readers.file import PDFReader
 from markdown_it import MarkdownIt
 
-from custom_type import DocumentBlock, MarkdownMetadata, PDFMetadata
+from custom_type import DocumentBlock, MarkdownMetadata
+from pdf_extraction import extract_pages
 
 
 def read_pdf(path: Path) -> Iterator[DocumentBlock]:
-    pages = PDFReader().load_data(file=path)
-    # Count blank pages too, so the number matches the PDF viewer.
-    for number, page in enumerate(pages, start=1):
-        if page.text and page.text.strip():
-            yield DocumentBlock(
-                text=page.text,
-                metadata=PDFMetadata(
-                    page_number=number, page_label=page.metadata.get("page_label")
-                ),
-            )
+    for page in extract_pages(path):
+        if page.text:
+            yield DocumentBlock(text=page.text, metadata=page.metadata)
 
 
 def read_markdown(path: Path) -> Iterator[DocumentBlock]:

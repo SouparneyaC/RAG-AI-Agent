@@ -1,0 +1,11 @@
+method,engine,condition,passed,total
+camelot,rapid,diagnostic,4,4
+camelot,tess3,automatic,0,4
+camelot,tess3,diagnostic,0,4
+docling,docling,automatic,0,4
+geometry,rapid,diagnostic,4,4
+geometry,tess3,automatic,0,4
+geometry,tess3,diagnostic,0,4
+transformer,rapid,diagnostic,4,4
+transformer,tess3,automatic,0,4
+transformer,tess3,diagnostic,0,4

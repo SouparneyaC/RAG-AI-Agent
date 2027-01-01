@@ -1,0 +1,17 @@
+{
+  "tess": {
+    "engine": "tess3",
+    "dpi": 300,
+    "image": "local/images/p32-300-90.png"
+  },
+  "rapid": {
+    "engine": "rapid",
+    "dpi": 150,
+    "image": "local/images/p32-150-90.png"
+  },
+  "paddle": {
+    "engine": "paddle",
+    "dpi": 300,
+    "image": "local/images/p32-300-90.png"
+  }
+}

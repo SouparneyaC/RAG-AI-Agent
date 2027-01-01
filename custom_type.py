@@ -16,6 +16,9 @@ class PDFMetadata(BaseModel):
     kind: Literal["pdf"] = "pdf"
     page_number: PositiveInt
     page_label: str | None = None
+    parser: str | None = None
+    selection_reason: str | None = None
+    warnings: list[str] = Field(default_factory=list)
 
     def describe(self) -> str:
         location = f"page {self.page_number}"

@@ -130,7 +130,7 @@ class FrontendTests(unittest.TestCase):
     @patch("requests.get")
     @patch("inngest.Inngest.send_sync", side_effect=[["upload"], ["query"]])
     def test_upload_then_ask(self, send, get):
-        app = AppTest.from_file(str(Path(__file__).with_name("front_end.py").resolve()))
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[2] / "front_end.py"))
         get.return_value.json.side_effect = [
             {"data": [{"status": "Completed", "output": {"ingested": 1}}]},
             {

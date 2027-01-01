@@ -1,0 +1,12 @@
+{
+  "primary_pages": [32,33,40],
+  "controls": [17,23,10,11,22],
+  "orientations_clockwise": [0,90,270],
+  "dpi": [150,200,300,400],
+  "canonical_rotation": 90,
+  "engines": ["tess3","tess6","rapid","paddle"],
+  "targets": {"signed_coefficients":44,"statistics":44,"star_fraction":0.9,"safe_wrong":0,"safe_acceptance":"UNVERIFIED without independent calibration"},
+  "plan": "Run all primary 300 DPI orientations with fixed settings; then all four resolutions in visually upright orientation, reusing 300 DPI. Direct embedded raster at native pixels, upright. Controls with fixed 300 DPI for each engine. Repeat best configuration per available engine on primary page 32 three fresh process runs and three warm repeats. On 8 GiB host run sequentially, threads <=4, cap each child at 180 seconds per image via outer worker timeout; if a candidate fails record it and continue. No 180 degree test since source visually clockwise. Auto orientation separate Tesseract OSD/PSM1; Paddle orientation if compatible; Rapid line cls only is not page orientation.",
+  "normalization":"Unicode minus/dash to ASCII minus, Unicode star variants to *, NFKC and whitespace removal only for exact field checks; never delete sign, digits, parentheses, decimal or stars. Report raw and normalized; math ordered string separately, no Greek-to-Latin repair.",
+  "spatial_policy":"Assign each recognition box at most once by center within fixed canonical reference region. If a line crosses cell boundaries and cannot be spatially separated, treat as unlocalized; report one-to-one page multiset recall separately. Precision only within fully annotated numeric field regions; extra tokens count as incorrect. No confidence acceptance calibration."
+}
